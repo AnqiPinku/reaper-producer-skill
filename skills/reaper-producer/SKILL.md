@@ -56,7 +56,7 @@ Prefer these stable patterns:
 - Track creation/editing: `add_track`, then `update_track` for name, volume, pan, mute, solo, or color.
 - MIDI creation: `create_midi_item`, then `add_midi_notes` with beat-based timing.
 - MIDI edits: `get_midi_notes`, then targeted edits through available tools or carefully planned `run_lua`; ask confirmation before clearing/replacing an item.
-- FX: `list_track_fx`, `add_track_fx`, `get_fx_params`, and `set_fx_param`.
+- FX: `list_track_fx`, `add_track_fx`, `get_fx_params`, and `set_fx_param`. For **precise ReaEQ** moves (set a band to an exact Hz/dB/Q), use the dedicated EQ API in real units instead of guessing normalized values — read `references/reaeq.md`.
 - Project setup: `set_tempo`, `set_time_signature`, `set_time_selection`, and `add_marker`.
 - Transport: `transport` with `play`, `stop`, `pause`, `toggle_repeat`, or `goto_start`. Treat `record` as high risk.
 - Rendering: `render_project` only after confirming output and overwrite risk.
@@ -156,6 +156,7 @@ Use `references/evals.md` when testing whether the workflow behaves well. For a 
 - `scripts/validate_instrument_registry.py`: Validate an instrument registry before using it.
 - `scripts/insert_instrument_template.py`: Insert a registered `.RTrackTemplate` through the v2 file bridge when explicitly requested.
 - `references/tool-map.md`: Preferred REAPER MCP v2 tools, safer substitutions, and risky tools.
+- `references/reaeq.md`: Precise ReaEQ band control in real units (Hz/dB/Q) through the dedicated EQ API.
 - `references/production-semantics.md`: Music-production phrase mapping, including common Chinese feedback.
 - `references/instrument-loading.md`: On-demand instrument template workflow for Kontakt, samplers, and VSTi libraries.
 - `references/evals.md`: Manual/agent eval scenarios and pass criteria.

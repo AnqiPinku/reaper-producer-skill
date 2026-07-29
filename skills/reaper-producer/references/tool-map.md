@@ -31,9 +31,23 @@ For edits, always resolve the current track index from the current state by trac
 Preferred flow for a new MIDI part:
 
 1. Resolve track index by name.
-2. `create_midi_item(track_index, start_beat, length_beats)`.
+2. `create_midi_item(track_index, start_beats, length_beats)`.
 3. `add_midi_notes(track_index, item_index, notes)`.
 4. `get_midi_notes(track_index, item_index)` if verification is needed.
+
+Editing existing notes — pick by scale of change:
+
+- `update_midi_note(track_index, item_index, note_index, ...)`: change one
+  note's pitch/timing/velocity in place. Note indices come from
+  `get_midi_notes` and may shift after any edit (notes re-sort by time) —
+  always re-read before another index-based edit.
+- `delete_midi_notes(track_index, item_index, note_indices)`: remove specific
+  notes. One undo step; the response echoes what was deleted.
+- `replace_midi_notes(track_index, item_index, notes)`: atomically rewrite
+  the whole item (delete all + insert the new set, one undo step). Use for
+  pitch correction and bulk rewrites.
+- `add_midi_notes` APPENDS only — never use it to "overwrite": appending a
+  corrected copy leaves the old notes in place and doubles the part.
 
 Use beat-based timing. Keep clips aligned to bar boundaries unless the user asks for loose timing.
 
@@ -46,7 +60,7 @@ Preferred flow:
 1. `list_track_fx(track_index)`.
 2. `add_track_fx(track_index, fx_name)` if missing.
 3. `get_fx_params(track_index, fx_index)` to discover parameter names/indices.
-4. `set_fx_param(track_index, fx_index, param_index, value)` for targeted changes.
+4. `set_fx_param(track_index, fx_index, param, value)` for targeted changes.
 
 For stock REAPER plugins, prefer:
 
